@@ -3,6 +3,8 @@ name: ci
 on:
   pull_request:
     branches: [main]
+  push:
+    branches: [addtests]
 
 jobs:
   tests:
@@ -38,5 +40,7 @@ jobs:
         run: npm ci 
       - name: Check run formatting 
         run: npm run format:check
+      - name: Check Linitng 
+        run: npm run lint
 
 
