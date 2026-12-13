@@ -41,6 +41,6 @@ jobs:
       - name: Check run formatting 
         run: npm run format:check
       - name: Check Linitng 
-        run: npm run lint
+        run: npm run lint -- --max-warnings=0
 
 
