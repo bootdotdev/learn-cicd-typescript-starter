@@ -1,5 +1,4 @@
-![my ci workflow] 
-(https://github.com/JamieVerreetStudent/learn-cicd-typescript-starter/actions/workflows/ci.yml/badge.svg)
+![my ci workflow](https://github.com/JamieVerreetStudent/learn-cicd-typescript-starter/actions/workflows/ci.yml/badge.svg)
 
 # learn-cicd-typescript-starter (Notely)
 
