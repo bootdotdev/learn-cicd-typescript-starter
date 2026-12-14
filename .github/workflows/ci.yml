@@ -42,5 +42,5 @@ jobs:
         - name: Style Check
           run: npm run format:check
         
-        - name : Lint Check
-          run: npm run lint
+        - name : Check Linting
+          run: npm run lint -- --max-warnings=0
