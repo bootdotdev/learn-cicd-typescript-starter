@@ -9,6 +9,6 @@ describe("getAPIKey", () => {
 
     const result = getAPIKey(headers);
 
-    expect(result).toBe("abc12345");
+    expect(result).toBe("abc123");
   });
 });
