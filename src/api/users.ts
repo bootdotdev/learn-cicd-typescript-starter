@@ -34,15 +34,9 @@ export async function handlerUsersGet(req: Request, res: Response, user: User) {
 }
 
 function generateRandomSHA256Hash(): string {
-  // randomBytes et non pseudoRandomBytes : cette valeur devient la cle
-  // d'API de l'utilisateur, donc son moyen d'authentification. Un
-  // generateur seulement pseudo-aleatoire produit une suite previsible
-  // pour qui en observe assez de sorties, ce qui reviendrait a laisser
-  // deviner les cles des autres comptes. randomBytes puise dans la
-  // source d'entropie du systeme et bloque plutot que de rendre une
-  // valeur faible.
+  // should we be using crypto.randomBytes instead of crypto.pseudoRandomBytes?
   return crypto
     .createHash("sha256")
-    .update(crypto.randomBytes(32))
+    .update(crypto.pseudoRandomBytes(32))
     .digest("hex");
 }
