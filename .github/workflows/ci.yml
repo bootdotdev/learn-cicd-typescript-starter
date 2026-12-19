@@ -1,0 +1,35 @@
+name: ci
+
+# La CI se declenche sur les demandes de fusion vers main, pas sur les
+# pushes : l'interet est de verifier le code AVANT qu'il entre dans la
+# branche de production. Un push sur addtests ne lance donc rien par
+# lui-meme, mais met a jour la PR ouverte, ce qui relance le workflow.
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      # Le runner demarre sur une machine vierge : sans cette etape, le
+      # depot n'est pas present et les suivantes n'ont rien a se mettre
+      # sous la dent.
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      # Version epinglee a 22, le minimum exige par le depot. Epingler
+      # evite qu'une montee de version cote GitHub change le
+      # comportement de la CI du jour au lendemain.
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      # Echec volontaire : une etape reussit avec le code de sortie 0 et
+      # echoue avec tout autre code. On verifie ici que la CI sait
+      # vraiment signaler un probleme avant de lui confier de vrais tests.
+      - name: Force Failure
+        run: (exit 1)
