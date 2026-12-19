@@ -1,0 +1,24 @@
+# Ce que `gcloud builds submit` NE DOIT PAS televerser dans l'archive
+# source envoyee a Cloud Build.
+#
+# Attention : des qu'un .gcloudignore existe, gcloud n'utilise plus que
+# lui et cesse de deriver ses exclusions de .gitignore. Tout ce qui
+# n'est pas liste ici part donc chez Google.
+
+# Secrets. Au chapitre 8, .env contient l'URL Turso et son jeton.
+.env
+.env.*
+
+# Reinstalles par `npm ci` dans le conteneur. Les televerser ralentirait
+# l'envoi pour rien et pourrait glisser des binaires natifs compiles
+# pour la mauvaise architecture.
+node_modules
+
+# Regeneres par `npm run build` dans le conteneur.
+dist
+coverage
+
+# Sans objet pour la construction.
+.git
+.gitignore
+.github
