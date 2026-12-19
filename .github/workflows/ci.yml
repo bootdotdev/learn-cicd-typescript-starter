@@ -39,5 +39,11 @@ jobs:
       # tests autrement, elle ne verifierait plus ce que le developpeur
       # execute sur sa machine. vitest sort avec un code non nul des
       # qu'un test echoue, ce qui suffit a faire echouer le job.
+      # Le premier -- separe les arguments destines a npm de ceux
+      # destines au script ; sans lui, npm garderait --coverage pour lui
+      # et vitest ne le verrait jamais. La couverture est seulement
+      # affichee : aucun seuil ne fait echouer le job, le but est de
+      # rendre le chiffre visible dans les journaux, pas d'en faire une
+      # barriere.
       - name: Run tests
-        run: npm run test
+        run: npm run test -- --coverage
