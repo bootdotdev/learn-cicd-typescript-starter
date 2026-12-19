@@ -1,0 +1,24 @@
+# Le Dockerfile fait `ADD . .` : sans ce fichier, tout le dossier de
+# travail entre dans l'image.
+
+# Secrets. Au chapitre 8, .env contient l'URL Turso et son jeton
+# d'authentification. L'image est poussee dans Artifact Registry, donc
+# tout ce qu'elle embarque est conserve et distribuable.
+.env
+.env.*
+
+# Reinstalles proprement par `npm ci` dans l'image. Les copier serait non
+# seulement inutile mais risque : les binaires natifs compiles pour la
+# machine hote n'ont aucune raison de convenir au conteneur.
+node_modules
+
+# Produits de construction locaux : `npm run build` les regenere dans
+# l'image, et une copie perimee pourrait masquer le resultat reel.
+dist
+coverage
+
+# Sans interet a l'execution, et l'historique git peut contenir des
+# choses qu'on ne souhaite pas distribuer.
+.git
+.gitignore
+.github

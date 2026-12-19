@@ -47,3 +47,43 @@ jobs:
       # barriere.
       - name: Run tests
         run: npm run test -- --coverage
+
+  # Job distinct, et non une etape de plus dans "tests" : les deux
+  # verifications ne dependent pas l'une de l'autre, GitHub les lance donc
+  # en parallele. Le prix a payer est la duplication des trois premieres
+  # etapes, les jobs ne partageant ni espace de travail ni outillage.
+  style:
+    name: Style
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm ci
+
+      # --check se contente de signaler, sans rien reecrire, et sort avec
+      # un code non nul des qu'un fichier n'est pas au format attendu.
+      # C'est la variante qu'il faut en CI : un --write ici reformaterait
+      # le code du runner, que personne ne relirait jamais.
+      - name: Check formatting
+        run: npm run format:check
+
+      # Place apres le formatage, dans le meme job : les deux controles
+      # portent sur le style au sens large et partagent deja
+      # l'installation des dependances. Contrairement a prettier --check,
+      # eslint sort de lui-meme avec un code non nul des qu'il signale une
+      # erreur, aucun enrobage n'est necessaire.
+      # --max-warnings=0 transforme tout avertissement en echec. Le
+      # greffon de securite ne produit que des avertissements, parce
+      # qu'il signale regulierement des faux positifs ; sans ce drapeau,
+      # ses signalements passeraient inapercus et le job resterait vert.
+      # Le premier -- passe l'argument a eslint et non a npm.
+      - name: Lint
+        run: npm run lint -- --max-warnings=0
