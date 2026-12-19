@@ -28,8 +28,9 @@ jobs:
         with:
           node-version: 22
 
-      # Echec volontaire : une etape reussit avec le code de sortie 0 et
-      # echoue avec tout autre code. On verifie ici que la CI sait
-      # vraiment signaler un probleme avant de lui confier de vrais tests.
-      - name: Force Failure
-        run: (exit 1)
+      # L'echec volontaire a joue son role : la CI sait signaler un
+      # probleme. On le remplace par une commande anodine, qui sort avec
+      # le code 0 et fait donc passer le job au vert. Elle confirme au
+      # passage quelle version de Node le runner a reellement installee.
+      - name: Echo Node Version
+        run: node --version
