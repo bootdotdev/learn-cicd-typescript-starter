@@ -61,3 +61,11 @@ jobs:
       # decide de ce qui est televerse — il tient .env a l'ecart.
       - name: Build and push the Docker image
         run: gcloud builds submit --tag us-central1-docker.pkg.dev/notely-ts-2612191258/notely-ar-repo/notely:latest .
+
+      # Met a jour le service Cloud Run avec l'image tout juste poussee.
+      # --allow-unauthenticated doit etre repete a chaque deploiement :
+      # le reglage appartient a la revision, pas au service. L'omettre
+      # produirait une revision privee, et le site repondrait 403 sans
+      # que rien n'ait echoue.
+      - name: Deploy to Cloud Run
+        run: gcloud run deploy notely --image us-central1-docker.pkg.dev/notely-ts-2612191258/notely-ar-repo/notely:latest --region us-central1 --allow-unauthenticated --project notely-ts-2612191258 --max-instances=4
