@@ -80,5 +80,10 @@ jobs:
       # l'installation des dependances. Contrairement a prettier --check,
       # eslint sort de lui-meme avec un code non nul des qu'il signale une
       # erreur, aucun enrobage n'est necessaire.
+      # --max-warnings=0 transforme tout avertissement en echec. Le
+      # greffon de securite ne produit que des avertissements, parce
+      # qu'il signale regulierement des faux positifs ; sans ce drapeau,
+      # ses signalements passeraient inapercus et le job resterait vert.
+      # Le premier -- passe l'argument a eslint et non a npm.
       - name: Lint
-        run: npm run lint
+        run: npm run lint -- --max-warnings=0

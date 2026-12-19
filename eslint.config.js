@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import tseslint from "typescript-eslint";
 import { defineConfig } from "eslint/config";
+import pluginSecurity from "eslint-plugin-security";
 
 // Configuration equivalente a celle que produit `npm init @eslint/config`
 // pour les reponses demandees par la lecon : JavaScript + TypeScript,
@@ -31,4 +32,11 @@ export default defineConfig([
   // @typescript-eslint/no-unused-vars, celle que la lecon fait
   // declencher avec une fonction jamais appelee.
   tseslint.configs.recommended,
+
+  // Analyse de securite statique. Passer par un greffon d'ESLint plutot
+  // que par un outil separe evite une etape de CI de plus : `npm run
+  // lint` verifie desormais le style et la securite d'un seul appel.
+  // Ces regles ne produisent que des avertissements, car elles signalent
+  // regulierement des faux positifs.
+  pluginSecurity.configs.recommended,
 ]);
