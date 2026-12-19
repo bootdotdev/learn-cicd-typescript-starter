@@ -28,9 +28,16 @@ jobs:
         with:
           node-version: 22
 
-      # L'echec volontaire a joue son role : la CI sait signaler un
-      # probleme. On le remplace par une commande anodine, qui sort avec
-      # le code 0 et fait donc passer le job au vert. Elle confirme au
-      # passage quelle version de Node le runner a reellement installee.
-      - name: Echo Node Version
-        run: node --version
+      # npm ci plutot que npm install : il installe exactement ce que
+      # package-lock.json decrit, echoue si le verrou et package.json
+      # divergent, et repart d'un node_modules vide. Sur un runner neuf
+      # c'est a la fois plus rapide et plus reproductible.
+      - name: Install dependencies
+        run: npm ci
+
+      # Exactement la meme commande qu'en local. Si la CI lancait les
+      # tests autrement, elle ne verifierait plus ce que le developpeur
+      # execute sur sa machine. vitest sort avec un code non nul des
+      # qu'un test echoue, ce qui suffit a faire echouer le job.
+      - name: Run tests
+        run: npm run test
