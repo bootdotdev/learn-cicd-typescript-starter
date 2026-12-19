@@ -47,3 +47,12 @@ app.use("/v1", v1Router);
 app.listen(config.api.port, () => {
   console.log(`Server is running on port: ${config.api.port}`);
 });
+
+// Ajoutee volontairement : elle n'est appelee nulle part, ce qui doit
+// faire reagir la regle @typescript-eslint/no-unused-vars. Le but est de
+// verifier que le linter detecte vraiment quelque chose avant de lui
+// faire confiance en CI.
+function unused() {
+  // this function does nothing
+  // and is called nowhere
+}

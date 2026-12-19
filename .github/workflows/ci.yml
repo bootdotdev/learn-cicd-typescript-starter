@@ -74,3 +74,11 @@ jobs:
       # le code du runner, que personne ne relirait jamais.
       - name: Check formatting
         run: npm run format:check
+
+      # Place apres le formatage, dans le meme job : les deux controles
+      # portent sur le style au sens large et partagent deja
+      # l'installation des dependances. Contrairement a prettier --check,
+      # eslint sort de lui-meme avec un code non nul des qu'il signale une
+      # erreur, aucun enrobage n'est necessaire.
+      - name: Lint
+        run: npm run lint
