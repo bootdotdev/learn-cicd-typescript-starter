@@ -8,6 +8,14 @@ on:
   push:
     branches: [main]
 
+# Indispensable pour la federation d'identite : sans "id-token: write",
+# GitHub ne fabrique pas le jeton OIDC que GCP doit verifier, et l'etape
+# d'authentification echoue. "contents: read" redevient necessaire des
+# qu'on declare ce bloc, car il remplace les permissions par defaut.
+permissions:
+  contents: read
+  id-token: write
+
 jobs:
   deploy:
     name: Deploy
@@ -31,3 +39,25 @@ jobs:
       # moment et produit bien un resultat.
       - name: Build the app
         run: npm run build
+
+      # Echange le jeton OIDC de GitHub contre des identifiants
+      # ephemeres du compte de service. Aucune cle n'est stockee : GCP
+      # verifie la signature du jeton aupres de GitHub, puis controle
+      # que le depot correspond a la condition declaree sur le
+      # fournisseur. Ces deux identifiants ne sont donc pas des secrets.
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/884241747064/locations/global/workloadIdentityPools/github/providers/my-repo
+          service_account: cloud-run-deployer@notely-ts-2612191258.iam.gserviceaccount.com
+
+      # Installe la CLI gcloud sur le runner et la configure avec les
+      # identifiants obtenus a l'etape precedente.
+      - name: Set up Cloud SDK
+        uses: google-github-actions/setup-gcloud@v3
+
+      # Cloud Build compile l'image a distance a partir du contexte
+      # local et la pousse dans Artifact Registry. Le .gcloudignore
+      # decide de ce qui est televerse — il tient .env a l'ecart.
+      - name: Build and push the Docker image
+        run: gcloud builds submit --tag us-central1-docker.pkg.dev/notely-ts-2612191258/notely-ar-repo/notely:latest .
