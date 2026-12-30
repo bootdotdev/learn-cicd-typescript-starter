@@ -20,4 +20,3 @@ jobs:
 
       - name: See Node version
         run: node --version
-        run: (exit 0)
