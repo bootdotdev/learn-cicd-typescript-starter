@@ -1,4 +1,5 @@
 # learn-cicd-typescript-starter (Notely)
+![Badge showing automated tests](https://github.com/thisisrichardferreira/learn-cicd-typescript-starter/actions/workflows/ci.yml/badge.svg)
 
 This repo contains the typescript starter code for the "Notely" application for the "Learn CICD" course on [Boot.dev](https://boot.dev).
 
